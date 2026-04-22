@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lineamientos de Diseño Web Institucional Moderno</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d1b2a;
+    --ink-muted: #3a4a5c;
+    --ink-light: #6b7e93;
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface-warm: #faf8f4;
+    --accent-primary: #0057a8;
+    --accent-secondary: #00a86b;
+    --accent-alert: #c8361b;
+    --accent-warm: #e8a020;
+    --rule: #d8d2c8;
+    --rule-light: #ede9e2;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 4px rgba(13,27,42,0.08);
+    --shadow-md: 0 4px 20px rgba(13,27,42,0.10);
+    --shadow-lg: 0 12px 48px rgba(13,27,42,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--accent-primary);
+    color: white;
+    padding: 80px 64px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 90% 10%, rgba(0,168,107,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 90%, rgba(255,255,255,0.06) 0%, transparent 50%);
+  }
+  .cover-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cover h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.18;
+    max-width: 700px;
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    font-size: 13px;
+    opacity: 0.65;
+    position: relative;
+  }
+  .cover-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ─── NAV ─── */
+  .toc {
+    background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 64px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+  }
+  .toc a {
+    display: block;
+    padding: 18px 20px 16px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc a:hover { color: var(--accent-primary); border-bottom-color: var(--accent-primary); }
+
+  /* ─── LAYOUT ─── */
+  .doc { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+  section {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .section-lead {
+    font-size: 16.5px;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  /* ─── CARDS ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule-light);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── COLOR PALETTE ─── */
+  .palette { display: flex; gap: 0; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--rule); margin-bottom: 32px; }
+  .swatch {
+    flex: 1;
+    padding: 28px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .swatch-name { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+  .swatch-hex { font-family: monospace; font-size: 12px; opacity: 0.75; }
+  .swatch-role { font-size: 11px; opacity: 0.65; }
+
+  /* ─── TYPOGRAPHY SPECIMENS ─── */
+  .type-specimen {
+    background: var(--surface);
+    border: 1px solid var(--rule-light);
+    border-radius: var(--radius-md);
+    padding: 32px 36px;
+    margin-bottom: 16px;
+  }
+  .type-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule-light);
+  }
+  .t-h1 { font-family: var(--serif); font-size: 42px; font-weight: 400; line-height: 1.15; color: var(--ink); }
+  .t-h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1.25; color: var(--ink); }
+  .t-h3 { font-family: var(--sans); font-size: 20px; font-weight: 600; color: var(--ink); }
+  .t-body { font-family: var(--sans); font-size: 16px; line-height: 1.7; color: var(--ink-muted); max-width: 540px; }
+  .t-caption { font-family: var(--sans); font-size: 12px; line-height: 1.6; color: var(--ink-light); letter-spacing: 0.02em; }
+  .t-label { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-primary); }
+
+  /* ─── COMPONENT PREVIEWS ─── */
+  .preview-box {
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .preview-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-light); margin-bottom: 20px;
+  }
+
+  /* Nav bar preview */
+  .nav-preview {
+    background: var(--accent-primary);
+    border-radius: var(--radius-sm);
+    padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; color: white; font-weight: 600; font-size: 14px; }
+  .nav-logo-dot { width: 28px; height: 28px; background: rgba(255,255,255,0.2); border-radius: 50%; }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none; font-size: 12.5px;
+    padding: 6px 12px; border-radius: var(--radius-sm); transition: background 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: white; }
+  .nav-cta {
+    background: var(--accent-secondary); color: white; border: none;
+    padding: 7px 16px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+
+  /* Hero preview */
+  .hero-preview {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #003d7a 100%);
+    border-radius: var(--radius-sm); padding: 40px 36px; color: white; margin-top: 12px;
+    position: relative; overflow: hidden;
+  }
+  .hero-preview::after {
+    content: ''; position: absolute;
+    right: -20px; bottom: -20px; width: 160px; height: 160px;
+    border-radius: 50%; background: rgba(255,255,255,0.05);
+  }
+  .hero-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; margin-bottom: 10px; }
+  .hero-h { font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: 1.2; margin-bottom: 12px; }
+  .hero-sub { font-size: 13px; opacity: 0.75; max-width: 380px; margin-bottom: 20px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 10px; }
+  .btn-primary { background: white; color: var(--accent-primary); padding: 9px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; border: none; cursor: pointer; }
+  .btn-ghost { background: rgba(255,255,255,0.12); color: white; padding: 9px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { padding: 10px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer; border: 1.5px solid transparent; font-family: var(--sans); transition: all 0.15s; }
+  .btn-blue { background: var(--accent-primary); color: white; }
+  .btn-green { background: var(--accent-secondary); color: white; }
+  .btn-outline { background: white; color: var(--accent-primary); border-color: var(--accent-primary); }
+  .btn-ghost2 { background: transparent; color: var(--ink-muted); border-color: var(--rule); }
+  .btn-danger { background: var(--accent-alert); color: white; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; }
+
+  /* Alert preview */
+  .alert {
+    padding: 14px 18px; border-radius: var(--radius-sm);
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 10px; font-size: 14px;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-info { background: #e8f0fc; border-left: 4px solid var(--accent-primary); color: #1a3a6b; }
+  .alert-success { background: #e6f7f1; border-left: 4px solid var(--accent-secondary); color: #0a4a30; }
+  .alert-warning { background: #fef5e4; border-left: 4px solid var(--accent-warm); color: #6b4400; }
+  .alert-error { background: #fdecea; border-left: 4px solid var(--accent-alert); color: #6b1a0f; }
+
+  /* Spacing scale */
+  .spacing-row { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 8px; }
+  .sp-block { background: var(--accent-primary); opacity: 0.15; border-radius: 3px; }
+  .sp-info { font-size: 11px; color: var(--ink-light); text-align: center; }
+
+  /* Principles */
+  .principle {
+    display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start;
+    padding: 24px; background: var(--surface); border: 1px solid var(--rule-light);
+    border-radius: var(--radius-md); margin-bottom: 12px;
+  }
+  .principle-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--accent-primary); color: white;
+    font-family: var(--serif); font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .principle h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+  .principle p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.55; }
+
+  /* Tag / badge */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+  .badge-blue { background: #dce9f8; color: #0048a0; }
+  .badge-green { background: #d6f2e8; color: #006640; }
+  .badge-orange { background: #fdefd9; color: #8a4e00; }
+  .badge-gray { background: var(--rule-light); color: var(--ink-muted); }
+
+  /* Divider */
+  hr { border: none; border-top: 1px solid var(--rule-light); margin: 36px 0; }
+
+  /* Inline tag for do/dont */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .do-box, .dont-box { padding: 20px 22px; border-radius: var(--radius-md); font-size: 13.5px; }
+  .do-box { background: #e6f7f1; border: 1px solid #b2e6cf; }
+  .dont-box { background: #fdecea; border: 1px solid #f5c0bb; }
+  .do-box strong { color: #00622e; display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .dont-box strong { color: #9b1c10; display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+  .do-box ul, .dont-box ul { padding-left: 16px; color: var(--ink-muted); line-height: 1.7; }
+
+  /* Grid viz */
+  .grid-viz { display: grid; grid-template-columns: 60px repeat(12, 1fr) 60px; gap: 8px; background: white; padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--rule-light); }
+  .col-block { height: 48px; background: rgba(0,87,168,0.08); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: var(--accent-primary); font-weight: 600; }
+  .col-margin { background: rgba(200,54,27,0.07); }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,0.55); padding: 40px 64px; font-size: 13px; margin-top: 40px; }
+  footer strong { color: white; }
+
+  @media (max-width: 768px) {
+    .cover { padding: 48px 24px; }
+    .toc { padding: 0 16px; }
+    .doc { padding: 0 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .palette { flex-direction: column; }
+    .do-dont { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Guía de diseño · Versión 1.0</div>
+  <h1>Lineamientos de Diseño Web <em>Institucional Moderno</em></h1>
+  <div class="cover-meta">
+    <span>📋 Referencia: INS Colombia</span>
+    <span>📅 Abril 2026</span>
+    <span>🎨 Identidad + Experiencia</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#principios">Principios</a>
+  <a href="#color">Color</a>
+  <a href="#tipografia">Tipografía</a>
+  <a href="#layout">Layout</a>
+  <a href="#componentes">Componentes</a>
+  <a href="#navegacion">Navegación</a>
+  <a href="#accesibilidad">Accesibilidad</a>
+  <a href="#buenas-practicas">Buenas prácticas</a>
+</nav>
+
+<div class="doc">
+
+<!-- ══ 1. PRINCIPIOS ══ -->
+<section id="principios">
+  <div class="section-eyebrow">01 — Fundamento</div>
+  <h2 class="section-title">Principios rectores del diseño</h2>
+  <p class="section-lead">Antes de cualquier decisión visual, estas cinco premisas guían cada elección de diseño para garantizar coherencia, confianza y utilidad.</p>
+
+  <div class="principle">
+    <div class="principle-num">1</div>
+    <div>
+      <h4>Confianza institucional ante todo</h4>
+      <p>El diseño debe transmitir seriedad, rigor y legitimidad del Estado. Evitar tendencias visuales pasajeras que comprometan la credibilidad. La sobriedad nunca es aburrimiento: es autoridad.</p>
+    </div>
+  </div>
+  <div class="principle">
+    <div class="principle-num">2</div>
+    <div>
+      <h4>Claridad radical</h4>
+      <p>El ciudadano debe encontrar lo que necesita en menos de 3 clics. La jerarquía de información es sagrada: primero lo urgente, luego lo importante, luego lo contextual. Nunca sacrificar claridad por estética.</p>
+    </div>
+  </div>
+  <div class="principle">
+    <div class="principle-num">3</div>
+    <div>
+      <h4>Accesibilidad universal</h4>
+      <p>Los portales públicos sirven a toda la ciudadanía. Cumplir WCAG 2.1 nivel AA como mínimo no es opcional. El diseño inclusivo mejora la experiencia de todos los usuarios, sin excepción.</p>
+    </div>
+  </div>
+  <div class="principle">
+    <div class="principle-num">4</div>
+    <div>
+      <h4>Identidad coherente, no rígida</h4>
+      <p>Los colores institucionales son ancla, no prisión. Se pueden complementar con tonos neutros y tipografía editorial para modernizar sin perder identidad. La marca debe ser reconocible en cualquier pantalla.</p>
+    </div>
+  </div>
+  <div class="principle">
+    <div class="principle-num">5</div>
+    <div>
+      <h4>Rendimiento es respeto</h4>
+      <p>Una página lenta es una página que excluye. Diseñar para conexiones lentas y dispositivos básicos. El peso visual no debe superar el peso real de la interfaz. Mobile-first siempre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2. COLOR ══ -->
+<section id="color">
+  <div class="section-eyebrow">02 — Color</div>
+  <h2 class="section-title">Sistema de color</h2>
+  <p class="section-lead">Una paleta institucional robusta con colores funcionales claros. El azul institucional ancla la identidad; el verde complementa acciones positivas; los neutros estructuran sin competir.</p>
+
+  <div class="palette">
+    <div class="swatch" style="background:#0057a8; color:white;">
+      <div class="swatch-name">Azul institucional</div>
+      <div class="swatch-hex">#0057A8</div>
+      <div class="swatch-role">Primario · Marca · Navegación</div>
+    </div>
+    <div class="swatch" style="background:#00a86b; color:white;">
+      <div class="swatch-name">Verde acción</div>
+      <div class="swatch-hex">#00A86B</div>
+      <div class="swatch-role">Secundario · CTA · Éxito</div>
+    </div>
+    <div class="swatch" style="background:#003d7a; color:white;">
+      <div class="swatch-name">Azul profundo</div>
+      <div class="swatch-hex">#003D7A</div>
+      <div class="swatch-role">Hero · Headers · Dark mode</div>
+    </div>
+    <div class="swatch" style="background:#c8361b; color:white;">
+      <div class="swatch-name">Rojo alerta</div>
+      <div class="swatch-hex">#C8361B</div>
+      <div class="swatch-role">Error · Urgente · Advertencia</div>
+    </div>
+    <div class="swatch" style="background:#e8a020; color:white;">
+      <div class="swatch-name">Ámbar informativo</div>
+      <div class="swatch-hex">#E8A020</div>
+      <div class="swatch-role">Aviso · Destacado · Noticia</div>
+    </div>
+    <div class="swatch" style="background:#f5f3ee; color:#3a4a5c; border-left:1px solid #d8d2c8;">
+      <div class="swatch-name">Fondo cálido</div>
+      <div class="swatch-hex">#F5F3EE</div>
+      <div class="swatch-role">Fondo de página</div>
+    </div>
+    <div class="swatch" style="background:#0d1b2a; color:rgba(255,255,255,0.7);">
+      <div class="swatch-name">Tinta principal</div>
+      <div class="swatch-hex">#0D1B2A</div>
+      <div class="swatch-role">Texto · Alto contraste</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:20px; margin-top:8px;">
+    <div class="card">
+      <h3>Uso del color primario</h3>
+      <p>El azul <strong>#0057A8</strong> se reserva para elementos de navegación global, encabezados de sección institucional, botones primarios y elementos de identidad de marca. Nunca usarlo en fondos de texto extenso.</p>
+    </div>
+    <div class="card">
+      <h3>Ratios de contraste mínimos</h3>
+      <p>Texto normal: mínimo <strong>4.5:1</strong> sobre fondo. Texto grande (+18px): mínimo <strong>3:1</strong>. Nunca combinar texto azul sobre fondo verde ni viceversa sin verificar contraste con herramientas como Colour Contrast Analyser.</p>
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="do-box">
+      <strong>✓ Correcto</strong>
+      <ul>
+        <li>Fondo blanco/neutro + texto oscuro</li>
+        <li>Azul primario en nav y botones CTA</li>
+        <li>Verde para confirmaciones y éxito</li>
+        <li>Rojo solo para errores y alertas críticas</li>
+        <li>Máximo 3 colores por pantalla</li>
+      </ul>
+    </div>
+    <div class="dont-box">
+      <strong>✗ Evitar</strong>
+      <ul>
+        <li>Fondos de color intenso en páginas de contenido</li>
+        <li>Más de 4 colores distintos por vista</li>
+        <li>Gradientes llamativos en zonas de texto</li>
+        <li>Color como único indicador de estado</li>
+        <li>Azules saturados en texto cuerpo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 3. TIPOGRAFÍA ══ -->
+<section id="tipografia">
+  <div class="section-eyebrow">03 — Tipografía</div>
+  <h2 class="section-title">Sistema tipográfico</h2>
+  <p class="section-lead">Dos familias tipográficas que trabajan en equilibrio: una serif editorial para jerarquía y carácter institucional, una sans-serif funcional para cuerpo y navegación.</p>
+
+  <div class="type-specimen">
+    <div class="type-label">H1 · DM Serif Display · 42px / Line height 1.15</div>
+    <div class="t-h1">Instituto Nacional de Salud <br>de Colombia</div>
+  </div>
+  <div class="type-specimen">
+    <div class="type-label">H2 · DM Serif Display · 30px / Line height 1.25</div>
+    <div class="t-h2">Vigilancia y análisis del riesgo en salud pública</div>
+  </div>
+  <div class="type-specimen">
+    <div class="type-label">H3 · DM Sans SemiBold · 20px / Line height 1.4</div>
+    <div class="t-h3">Boletín Epidemiológico Semanal</div>
+  </div>
+  <div class="type-specimen">
+    <div class="type-label">Body · DM Sans Regular · 16px / Line height 1.7</div>
+    <div class="t-body">El Instituto Nacional de Salud es la entidad de referencia científica y técnica del Estado colombiano en salud pública. Coordinamos las redes de vigilancia epidemiológica del país y apoyamos la investigación en enfermedades de importancia para la población.</div>
+  </div>
+  <div class="type-specimen">
+    <div class="type-label">Caption · DM Sans Regular · 12px / Line height 1.6</div>
+    <div class="t-caption">Fuente: Boletín Epidemiológico Semanal BES, semana epidemiológica 15, 2026. Ministerio de Salud y Protección Social.</div>
+  </div>
+  <div class="type-specimen">
+    <div class="type-label">Label / Eyebrow · DM Sans SemiBold · 11px uppercase · Spacing 0.14em</div>
+    <div class="t-label">Noticias institucionales · Salud pública</div>
+  </div>
+
+  <hr>
+
+  <div class="grid-3" style="margin-top:0;">
+    <div class="card">
+      <h3>Escala tipográfica</h3>
+      <p style="font-size:13px; line-height:1.8;">
+        <strong>H1:</strong> 42–52px (heroes)<br>
+        <strong>H2:</strong> 28–36px (secciones)<br>
+        <strong>H3:</strong> 20–24px (subsecciones)<br>
+        <strong>H4:</strong> 16–18px (cards)<br>
+        <strong>Body:</strong> 16px estándar<br>
+        <strong>Small:</strong> 13–14px (metadata)<br>
+        <strong>Caption:</strong> 11–12px (pies)
+      </p>
+    </div>
+    <div class="card">
+      <h3>Medida de línea</h3>
+      <p>La longitud óptima de línea para texto corrido es <strong>60–75 caracteres</strong> (aprox. 520–620px en body 16px). Usar <code>max-width: 65ch</code> en columnas de lectura. Nunca texto a ancho completo sin contenedor.</p>
+    </div>
+    <div class="card">
+      <h3>Jerarquía semántica</h3>
+      <p>Usar H1 una sola vez por página. Nunca saltarse niveles jerárquicos (H1 → H3 sin H2). La jerarquía visual debe coincidir siempre con la jerarquía semántica del HTML para lectores de pantalla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 4. LAYOUT ══ -->
+<section id="layout">
+  <div class="section-eyebrow">04 — Estructura</div>
+  <h2 class="section-title">Sistema de grilla y espaciado</h2>
+  <p class="section-lead">Una grilla de 12 columnas con márgenes generosos permite layouts flexibles sin perder coherencia. El espaciado progresivo en base 8px garantiza ritmo visual consistente.</p>
+
+  <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:16px;">Grilla de 12 columnas · Contenedor máx. 1200px · Márgenes de 60px (desktop)</p>
+  <div class="grid-viz">
+    <div class="col-block col-margin" style="font-size:8px; color:var(--accent-alert);">mg</div>
+    <div class="col-block">1</div><div class="col-block">2</div><div class="col-block">3</div>
+    <div class="col-block">4</div><div class="col-block">5</div><div class="col-block">6</div>
+    <div class="col-block">7</div><div class="col-block">8</div><div class="col-block">9</div>
+    <div class="col-block">10</div><div class="col-block">11</div><div class="col-block">12</div>
+    <div class="col-block col-margin" style="font-size:8px; color:var(--accent-alert);">mg</div>
+  </div>
+
+  <hr>
+
+  <p style="font-size:13.5px; color:var(--ink-muted); margin-bottom:20px; margin-top:8px;">Escala de espaciado en múltiplos de 8px</p>
+  <div class="spacing-row">
+    <div>
+      <div class="sp-block" style="width:8px; height:8px; background:var(--accent-primary); opacity:0.3;"></div>
+      <div class="sp-info">4px<br><span style="color:#bbb; font-size:9px;">xs</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:16px; height:16px; background:var(--accent-primary); opacity:0.35;"></div>
+      <div class="sp-info">8px<br><span style="color:#bbb; font-size:9px;">sm</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:32px; height:32px; background:var(--accent-primary); opacity:0.4;"></div>
+      <div class="sp-info">16px<br><span style="color:#bbb; font-size:9px;">md</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:48px; height:48px; background:var(--accent-primary); opacity:0.45;"></div>
+      <div class="sp-info">24px<br><span style="color:#bbb; font-size:9px;">lg</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:64px; height:64px; background:var(--accent-primary); opacity:0.5;"></div>
+      <div class="sp-info">32px<br><span style="color:#bbb; font-size:9px;">xl</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:96px; height:96px; background:var(--accent-primary); opacity:0.55;"></div>
+      <div class="sp-info">48px<br><span style="color:#bbb; font-size:9px;">2xl</span></div>
+    </div>
+    <div>
+      <div class="sp-block" style="width:128px; height:128px; background:var(--accent-primary); opacity:0.6;"></div>
+      <div class="sp-info">64px<br><span style="color:#bbb; font-size:9px;">3xl</span></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Breakpoints responsivos</h3>
+      <p style="font-size:13px; line-height:1.8;">
+        <strong>Mobile:</strong> &lt; 640px · 1 columna<br>
+        <strong>Tablet:</strong> 640–1024px · 2 columnas<br>
+        <strong>Desktop:</strong> 1024–1280px · 3–4 cols<br>
+        <strong>Wide:</strong> &gt; 1280px · máx. 1200px contenedor
+      </p>
+    </div>
+    <div class="card">
+      <h3>Patrones de layout recomendados</h3>
+      <p style="font-size:13px; line-height:1.8;">
+        <strong>Hero:</strong> Ancho completo, contenido centrado<br>
+        <strong>Servicios:</strong> Grilla 3–4 cards<br>
+        <strong>Artículo:</strong> 1 col. contenido + sidebar<br>
+        <strong>Listados:</strong> 2 columnas con filtros laterales
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5. COMPONENTES ══ -->
+<section id="componentes">
+  <div class="section-eyebrow">05 — Componentes</div>
+  <h2 class="section-title">Biblioteca de componentes</h2>
+  <p class="section-lead">Componentes estándar que garantizan consistencia en toda la plataforma. Cada uno tiene variantes definidas y estados (hover, active, disabled, focus).</p>
+
+  <!-- Hero -->
+  <div class="preview-box">
+    <div class="preview-label">Componente · Hero / Banner principal</div>
+    <div class="nav-preview">
+      <div class="nav-logo">
+        <div class="nav-logo-dot"></div>
+        Institución Pública
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Inicio</a>
+        <a href="#">Servicios</a>
+        <a href="#">Transparencia</a>
+        <a href="#">Participa</a>
+      </div>
+      <button class="nav-cta">PQRSD</button>
+    </div>
+    <div class="hero-preview">
+      <div class="hero-eyebrow">Instituto Nacional · Colombia</div>
+      <div class="hero-h">Vigilancia en salud pública <br>para todos los colombianos</div>
+      <div class="hero-sub">Información epidemiológica, investigación científica y servicios de salud pública de referencia nacional.</div>
+      <div class="hero-btns">
+        <button class="btn-primary">Ver servicios</button>
+        <button class="btn-ghost">Boletines epidemiológicos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="preview-box">
+    <div class="preview-label">Componente · Botones y acciones</div>
+    <div class="btn-row">
+      <button class="btn btn-blue">Acción primaria</button>
+      <button class="btn btn-green">Confirmar</button>
+      <button class="btn btn-outline">Secundario</button>
+      <button class="btn btn-ghost2">Terciario</button>
+      <button class="btn btn-danger">Alerta</button>
+    </div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-blue btn-sm">Pequeño</button>
+      <span class="badge badge-blue">En proceso</span>
+      <span class="badge badge-green">Activo</span>
+      <span class="badge badge-orange">Pendiente</span>
+      <span class="badge badge-gray">Archivado</span>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="preview-box">
+    <div class="preview-label">Componente · Alertas y mensajes del sistema</div>
+    <div class="alert alert-info">
+      <span class="alert-icon">ℹ️</span>
+      <div><strong>Información:</strong> Los cursos de formación en salud pública son completamente gratuitos para todos los ciudadanos.</div>
+    </div>
+    <div class="alert alert-success">
+      <span class="alert-icon">✅</span>
+      <div><strong>Éxito:</strong> Su solicitud PQRSD fue radicada correctamente. Número de radicado: INS-2026-04-0451.</div>
+    </div>
+    <div class="alert alert-warning">
+      <span class="alert-icon">⚠️</span>
+      <div><strong>Aviso:</strong> El portal estará en mantenimiento el sábado 25 de abril entre las 2:00 a.m. y las 6:00 a.m.</div>
+    </div>
+    <div class="alert alert-error">
+      <span class="alert-icon">🚨</span>
+      <div><strong>Alerta:</strong> Se han identificado personas no autorizadas cobrando por cursos que son gratuitos. No realice pagos.</div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid-3" style="margin-top:8px;">
+    <div class="card">
+      <div class="card-icon" style="background:#dce9f8;">📊</div>
+      <h3>Boletín Epidemiológico</h3>
+      <p>Reporte semanal de eventos de interés en salud pública con datos de vigilancia nacional.</p>
+      <div style="margin-top:16px;"><a href="#" style="color:var(--accent-primary); font-size:13px; font-weight:600; text-decoration:none;">Ver boletín →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d6f2e8;">🧬</div>
+      <h3>Investigación en curso</h3>
+      <p>Proyectos activos en vigilancia de enfermedades infecciosas, resistencia antimicrobiana y factores ambientales.</p>
+      <div style="margin-top:16px;"><a href="#" style="color:var(--accent-primary); font-size:13px; font-weight:600; text-decoration:none;">Ver proyectos →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fdefd9;">🩺</div>
+      <h3>Donación de órganos</h3>
+      <p>Red nacional de donación y trasplante de órganos, tejidos y médula ósea en Colombia.</p>
+      <div style="margin-top:16px;"><a href="#" style="color:var(--accent-primary); font-size:13px; font-weight:600; text-decoration:none;">Registrarse →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6. NAVEGACIÓN ══ -->
+<section id="navegacion">
+  <div class="section-eyebrow">06 — Navegación</div>
+  <h2 class="section-title">Arquitectura de navegación</h2>
+  <p class="section-lead">Una navegación clara es la columna vertebral de un portal institucional. El ciudadano no debe adivinar dónde está ni adónde ir.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-icon" style="background:#dce9f8;">🧭</div>
+      <h3>Navegación principal (Global Nav)</h3>
+      <p>Máximo 6–7 ítems de primer nivel. El logo siempre a la izquierda, enlazado al inicio. Accesos directos a servicios ciudadanos visibles sin expandir menús. El menú debe ser sticky en scroll.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d6f2e8;">🍞</div>
+      <h3>Breadcrumbs obligatorios</h3>
+      <p>En toda página secundaria, mostrar ruta de navegación completa. Formato: <em>Inicio › Sección › Subsección › Página actual</em>. Ayuda al ciudadano a orientarse y mejora el SEO institucional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fdefd9;">🔍</div>
+      <h3>Buscador prominente</h3>
+      <p>El buscador debe estar en la parte superior del hero o en la barra de navegación. En portales institucionales, el 40% de los usuarios lo usan como primer recurso. Debe tener autocompletado y búsqueda por categorías.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fdecea;">📱</div>
+      <h3>Menú móvil (hamburger)</h3>
+      <p>En mobile, el menú colapsado debe abrirse en un panel lateral o inferior, con toda la estructura disponible. Nunca menús de segundo nivel enterrados sin indicación visual clara. El cierre debe ser intuitivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 7. ACCESIBILIDAD ══ -->
+<section id="accesibilidad">
+  <div class="section-eyebrow">07 — Inclusión</div>
+  <h2 class="section-title">Accesibilidad y estándares técnicos</h2>
+  <p class="section-lead">Como portal del Estado colombiano, se debe cumplir con la Ley 1618 de 2013 y los estándares WCAG 2.1 nivel AA. Estos no son opcionales.</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon" style="background:#dce9f8; font-size:20px;">👁️</div>
+      <h3>Contraste visual</h3>
+      <p>Ratio mínimo 4.5:1 para texto normal. Verificar con herramientas como Colour Contrast Analyser. Nunca texto gris claro sobre fondo blanco en contenido importante.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#d6f2e8; font-size:20px;">⌨️</div>
+      <h3>Navegación por teclado</h3>
+      <p>Todo elemento interactivo debe ser accesible con Tab. El orden de foco debe seguir el flujo visual. Incluir "saltar al contenido principal" como primer enlace de la página.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fdefd9; font-size:20px;">🔊</div>
+      <h3>Lectores de pantalla</h3>
+      <p>Imágenes con alt descriptivos. Roles ARIA en componentes dinámicos. Formularios con labels asociados. Tablas con headers. Avisos de cambio de contenido dinámico.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#fdecea; font-size:20px;">📝</div>
+      <h3>Formularios accesibles</h3>
+      <p>Labels explícitos (no solo placeholders). Mensajes de error descriptivos que indiquen el problema y cómo resolverlo. Agrupar campos relacionados con fieldset y legend.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#e8f0fc; font-size:20px;">🌐</div>
+      <h3>Idioma y legibilidad</h3>
+      <p>Usar lang="es" en el HTML. Nivel de lectura Flesch-Kincaid adaptado al ciudadano medio. Evitar jerga técnica en contenido ciudadano. Glosarios para términos especializados.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#e6f7f1; font-size:20px;">⚡</div>
+      <h3>Rendimiento (Core Web Vitals)</h3>
+      <p>LCP &lt; 2.5s · FID &lt; 100ms · CLS &lt; 0.1. Imágenes en formato WebP con lazy loading. No bloquear el render con JS. Precargar fuentes críticas con font-display: swap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8. BUENAS PRÁCTICAS ══ -->
+<section id="buenas-practicas">
+  <div class="section-eyebrow">08 — Referencia</div>
+  <h2 class="section-title">Buenas prácticas y checklist de implementación</h2>
+  <p class="section-lead">Lista de verificación antes de publicar cualquier página o sección nueva del portal institucional.</p>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div>
+      <h3 style="margin-bottom:16px; font-size:15px; font-weight:600;">Checklist de diseño visual</h3>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:var(--ink-muted);">
+        <label style="display:flex; gap:10px;"><input type="checkbox"> La página tiene una sola acción principal (CTA) por sección</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Se usaron máximo 2 familias tipográficas</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El contraste de todos los textos supera 4.5:1</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El logo institucional está visible y enlazado al inicio</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Las imágenes tienen texto alt descriptivo</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El diseño fue probado en móvil (375px mínimo)</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Los colores de marca son coherentes con la paleta definida</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El espaciado sigue la escala de 8px</label>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px; font-size:15px; font-weight:600;">Checklist de contenido y accesibilidad</h3>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px; color:var(--ink-muted);">
+        <label style="display:flex; gap:10px;"><input type="checkbox"> La jerarquía de encabezados es correcta (H1→H2→H3)</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Los formularios tienen labels asociados a cada campo</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Los errores de formulario son descriptivos y accionables</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> La navegación funciona completamente con Tab</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El breadcrumb está presente en páginas secundarias</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> Los PDFs adjuntos están accesibles o tienen alternativa HTML</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El tiempo de carga en 3G no supera 5 segundos</label>
+        <label style="display:flex; gap:10px;"><input type="checkbox"> El contenido fue revisado por comunicaciones institucionales</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--accent-primary); border:none; color:white;">
+    <h3 style="color:white; font-family:var(--serif); font-size:1.3rem; margin-bottom:12px;">Referencia de implementación: INS Colombia</h3>
+    <p style="color:rgba(255,255,255,0.8); font-size:14px; line-height:1.7; max-width:700px;">
+      El portal del Instituto Nacional de Salud (ins.gov.co) es un buen punto de partida institucional: usa el azul como color ancla, organiza servicios por categorías claras y tiene una estructura de navegación coherente. Las áreas de mejora identificadas incluyen mayor contraste en elementos secundarios, mejor experiencia móvil, reducción del peso de carga y mayor uso del espacio en blanco para separar bloques de contenido. Estos lineamientos apuntan precisamente a modernizar esos aspectos manteniendo la identidad institucional.
+    </p>
+  </div>
+</section>
+
+</div><!-- /doc -->
+
+<footer>
+  <strong>Lineamientos de Diseño Web Institucional Moderno</strong> · Versión 1.0 · Abril 2026<br>
+  Elaborado con referencia al portal del Instituto Nacional de Salud de Colombia (ins.gov.co) y estándares WCAG 2.1 · Gobierno Digital Colombia · NTD SIG 001
+</footer>
+
+</body>
+</html>
